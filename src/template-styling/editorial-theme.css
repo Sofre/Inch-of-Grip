@@ -1,0 +1,31 @@
+.editorial-theme {
+  --ig-background: #101113;
+  --ig-surface: #141618;
+  --ig-card: #191b1d;
+  --ig-text: #f0f1ed;
+  --ig-text-secondary: #9a9e9f;
+  --ig-text-body: #b2b5b4;
+  --ig-border: #343638;
+  --ig-accent: #d52b32;
+  --ig-technical: #858b8e;
+  --ig-headline-font: "Barlow Condensed", Impact, sans-serif;
+  --ig-navigation-font: "Manrope", "Segoe UI", sans-serif;
+  --ig-body-font: "Inter", "Segoe UI", Arial, sans-serif;
+  --ig-technical-font: "IBM Plex Mono", Consolas, monospace;
+
+  color: var(--ig-text);
+  background-color: var(--ig-background);
+  transition: color 250ms ease, background-color 250ms ease;
+}
+
+.editorial-theme[data-theme="light"] {
+  --ig-background: #f2f0ea;
+  --ig-surface: #e8e6df;
+  --ig-card: #faf9f6;
+  --ig-text: #202326;
+  --ig-text-secondary: #686b6c;
+  --ig-text-body: #3e4244;
+  --ig-border: #d5d2ca;
+  --ig-accent: #d52b32;
+  --ig-technical: #777d80;
+}
