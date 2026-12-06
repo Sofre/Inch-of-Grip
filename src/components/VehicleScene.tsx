@@ -66,12 +66,12 @@ function CameraDrift({ championship }: VehicleSceneProps) {
   const basePosition = new THREE.Vector3(...championship.model.cameraPosition);
 
   useFrame(() => {
-    const mobileScale = size.width < 640 ? 1.18 : 1;
+    const cameraScale = THREE.MathUtils.clamp(1.18 - Math.max(0, size.width - 375) * 0.00045, 0.8, 1.18);
     const pointerMotion = championship.model.rotateOnPointer ? 0.12 : 0;
     const destination = new THREE.Vector3(
-      basePosition.x + pointer.x * pointerMotion,
-      basePosition.y + pointer.y * pointerMotion * 0.55 + (mobileScale - 1) * 0.45,
-      basePosition.z * mobileScale,
+      target.x + (basePosition.x - target.x) * cameraScale + pointer.x * pointerMotion,
+      target.y + (basePosition.y - target.y) * cameraScale + pointer.y * pointerMotion * 0.55,
+      target.z + (basePosition.z - target.z) * cameraScale,
     );
     camera.position.lerp(destination, 0.035);
     camera.lookAt(target);
@@ -82,6 +82,8 @@ function CameraDrift({ championship }: VehicleSceneProps) {
 
 export default function VehicleScene({ championship }: VehicleSceneProps) {
   const accent = new THREE.Color(championship.accent);
+  const isMotoGP = championship.sport === "motogp";
+  const sceneBackground = isMotoGP ? "#17101c" : "#111315";
 
   return (
     <Canvas
@@ -91,15 +93,15 @@ export default function VehicleScene({ championship }: VehicleSceneProps) {
       shadows
       aria-label={`${championship.title} champion vehicle 3D presentation`}
     >
-      <color attach="background" args={["#111315"]} />
-      <fog attach="fog" args={["#111315", 10, 23]} />
+      <color attach="background" args={[sceneBackground]} />
+      <fog attach="fog" args={[sceneBackground, 10, 23]} />
       <ambientLight intensity={0.38 * championship.model.lightingIntensity} />
       <hemisphereLight args={["#e2edf0", "#17191b", 0.58]} />
       <spotLight
         position={[-4, 7, 3]}
         angle={0.48}
         penumbra={0.9}
-        intensity={82 * championship.model.lightingIntensity}
+        intensity={(isMotoGP ? 62 : 82) * championship.model.lightingIntensity}
         color="#f0f3f4"
         castShadow
       />
@@ -107,18 +109,31 @@ export default function VehicleScene({ championship }: VehicleSceneProps) {
         position={[4, 4, -3]}
         angle={0.55}
         penumbra={1}
-        intensity={58 * championship.model.lightingIntensity}
+        intensity={78 * championship.model.lightingIntensity}
         color={accent}
       />
       <pointLight position={[0, 1, 5]} intensity={14 * championship.model.lightingIntensity} color="#c6d9d8" />
-      <pointLight position={[0, 0.45, -2]} intensity={20 * championship.model.lightingIntensity} color={accent} />
+      <pointLight position={[-2, 1.2, 4]} intensity={24 * championship.model.lightingIntensity} color={accent} />
+      <pointLight position={[0, 0.45, -2]} intensity={30 * championship.model.lightingIntensity} color={accent} />
+      {isMotoGP && (
+        <>
+          <spotLight
+            position={[-4, 4, -2]}
+            angle={0.6}
+            penumbra={1}
+            intensity={80 * championship.model.lightingIntensity}
+            color="#8b5bd6"
+          />
+          <pointLight position={[1.5, 1.8, 2.4]} intensity={48 * championship.model.lightingIntensity} color="#8b5bd6" />
+        </>
+      )}
       <mesh position={[0, -1.02, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[200, 200]} />
         <meshStandardMaterial color="#181a1c" metalness={0.32} roughness={0.48} />
       </mesh>
       <mesh position={[0, -0.99, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[3.5, 64]} />
-        <meshBasicMaterial color={accent} transparent opacity={0.055} />
+        <meshBasicMaterial color={accent} transparent opacity={0.075} />
       </mesh>
       <CameraDrift championship={championship} />
       <Suspense fallback={<LoadingIndicator />}>

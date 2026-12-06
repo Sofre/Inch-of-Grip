@@ -60,7 +60,6 @@ function ModelStage({ sport, season }: { sport: ChampionshipSport; season: numbe
       <div className="model-editorial-copy" key={`copy-${championship.id}`}>
         <div className="intro-eyebrow">
           <span>THE PURSUIT OF SPEED</span>
-          <span>OPINION / EVIDENCE / DETAIL</span>
         </div>
         <h1>BUILT ON<br /><em>EVERY</em> INCH.</h1>
         <p>An independent motorsport journal, looking closer at every detail behind performance.</p>
