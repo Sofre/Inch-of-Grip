@@ -84,6 +84,7 @@ export default function VehicleScene({ championship }: VehicleSceneProps) {
   const accent = new THREE.Color(championship.accent);
   const isMotoGP = championship.sport === "motogp";
   const sceneBackground = isMotoGP ? "#17101c" : "#111315";
+  const secondaryAccent = "#e44752";
 
   return (
     <Canvas
@@ -121,10 +122,10 @@ export default function VehicleScene({ championship }: VehicleSceneProps) {
             position={[-4, 4, -2]}
             angle={0.6}
             penumbra={1}
-            intensity={80 * championship.model.lightingIntensity}
-            color="#8b5bd6"
+            intensity={24 * championship.model.lightingIntensity}
+            color={secondaryAccent}
           />
-          <pointLight position={[1.5, 1.8, 2.4]} intensity={48 * championship.model.lightingIntensity} color="#8b5bd6" />
+          <pointLight position={[1.5, 1.8, 2.4]} intensity={10 * championship.model.lightingIntensity} color={secondaryAccent} />
         </>
       )}
       <mesh position={[0, -1.02, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>

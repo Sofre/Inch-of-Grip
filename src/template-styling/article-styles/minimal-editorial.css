@@ -1,0 +1,35 @@
+.article-layout[data-layout="minimal-editorial"] {
+  width: min(780px, 88%);
+  padding: 70px 0 90px;
+}
+.article-layout[data-layout="minimal-editorial"] .article-layout__header {
+  padding-bottom: 32px;
+  text-align: center;
+}
+.article-layout[data-layout="minimal-editorial"] .article-layout__eyebrow {
+  justify-content: center;
+}
+.article-layout[data-layout="minimal-editorial"] .article-layout__header h1 {
+  margin: 25px 0;
+  font: 400 clamp(38px, 6vw, 66px)/1.08 var(--article-display-font);
+  letter-spacing: -.03em;
+}
+.article-layout[data-layout="minimal-editorial"] .article-layout__hero {
+  width: 88%;
+  margin: 0 auto;
+}
+.article-layout[data-layout="minimal-editorial"] .article-layout__hero img {
+  max-height: 390px;
+}
+.article-layout[data-layout="minimal-editorial"] .article-layout__body {
+  width: min(650px, 100%);
+  margin: 52px auto 0;
+}
+.article-layout[data-layout="minimal-editorial"] .article-layout__body > p {
+  font-size: 15px;
+  line-height: 2;
+}
+.article-layout[data-layout="minimal-editorial"] .article-layout__body h2 {
+  margin-top: 38px;
+  font: 400 30px/1.2 var(--article-display-font);
+}

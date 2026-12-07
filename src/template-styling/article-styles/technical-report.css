@@ -1,0 +1,53 @@
+.article-layout[data-layout="technical-report"] {
+  width: min(1000px, 90%);
+  padding: 38px 0 70px;
+}
+.article-layout[data-layout="technical-report"] .article-layout__header {
+  padding: clamp(22px, 4vw, 42px);
+  border: 1px solid color-mix(in srgb, var(--article-accent) 52%, transparent);
+  background-color: var(--article-background);
+  background-image: linear-gradient(color-mix(in srgb, var(--article-accent) 10%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--article-accent) 10%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.article-layout[data-layout="technical-report"] .article-layout__header h1 {
+  max-width: 800px;
+  margin: 22px 0;
+  font: 700 clamp(30px, 6vw, 64px)/1.05 var(--article-display-font);
+}
+.article-layout[data-layout="technical-report"] .article-layout__eyebrow,
+.article-layout[data-layout="technical-report"] .article-layout__meta,
+.article-layout[data-layout="technical-report"] .article-layout__blueprint-data {
+  font-family: var(--article-display-font);
+  letter-spacing: .04em;
+}
+.article-layout[data-layout="technical-report"] .article-layout__hero {
+  margin-top: 20px;
+  padding: 12px;
+  border: 1px solid var(--article-accent);
+  background: var(--article-surface);
+}
+.article-layout[data-layout="technical-report"] .article-layout__hero img { max-height: 420px; }
+.article-layout[data-layout="technical-report"] .article-layout__blueprint-data {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+  padding: 15px;
+  border: 1px solid color-mix(in srgb, var(--article-accent) 55%, transparent);
+  color: var(--article-technical);
+  font-size: 9px;
+}
+.article-layout[data-layout="technical-report"] .article-layout__body {
+  width: min(760px, 100%);
+  margin: 38px auto 0;
+}
+.article-layout[data-layout="technical-report"] .article-layout__body > p,
+.article-layout[data-layout="technical-report"] .article-layout__body > h2,
+.article-layout[data-layout="technical-report"] .article-layout__body blockquote {
+  padding: 17px 20px;
+  border-left: 2px solid var(--article-accent);
+  background: var(--article-surface);
+}
+.article-layout[data-layout="technical-report"] .article-layout__body blockquote {
+  font-family: var(--article-display-font);
+}

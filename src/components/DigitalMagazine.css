@@ -1,0 +1,144 @@
+.digital-magazine, .digital-magazine * { box-sizing: border-box; }
+.digital-magazine {
+  --ig-accent: var(--magazine-accent);
+  --ig-background: var(--magazine-background);
+  --ig-surface: var(--magazine-surface);
+  --ig-card: var(--magazine-surface);
+  --ig-text: var(--magazine-text);
+  --ig-text-secondary: var(--magazine-secondary);
+  --ig-text-body: var(--magazine-secondary);
+  --ig-technical: var(--magazine-technical);
+  --article-accent: var(--magazine-accent);
+  --article-background: var(--magazine-background);
+  --article-surface: var(--magazine-surface);
+  --article-text: var(--magazine-text);
+  --article-secondary: var(--magazine-secondary);
+  --article-technical: var(--magazine-technical);
+  min-height: 100vh;
+  width: 100%;
+  color: var(--magazine-text);
+  background: var(--magazine-background);
+  font-family: var(--magazine-body-font);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.digital-magazine[data-typography="condensed"] { --magazine-display-font: "Barlow Condensed", Impact, sans-serif; --magazine-body-font: "Inter", sans-serif; }
+.digital-magazine[data-typography="serif"] { --magazine-display-font: Georgia, "Times New Roman", serif; --magazine-body-font: Georgia, "Times New Roman", serif; }
+.digital-magazine[data-typography="sans"] { --magazine-display-font: "Manrope", sans-serif; --magazine-body-font: "Inter", sans-serif; }
+.digital-magazine[data-typography="mono"] { --magazine-display-font: "IBM Plex Mono", monospace; --magazine-body-font: "IBM Plex Mono", monospace; }
+.digital-magazine.is-fullscreen { position: fixed; inset: 0; z-index: 100; overflow-y: auto; }
+.digital-magazine__progress { position: fixed; top: 0; right: 0; left: 0; z-index: 20; height: 3px; background: color-mix(in srgb, var(--magazine-technical) 20%, transparent); }
+.digital-magazine__progress > span { display: block; height: 100%; background: var(--magazine-accent); transition: width 260ms ease; }
+.digital-magazine__toolbar { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 5%; border-bottom: 1px solid color-mix(in srgb, var(--magazine-technical) 25%, transparent); color: var(--magazine-technical); font: 400 8px var(--ig-technical-font); letter-spacing: .1em; }
+.digital-magazine.is-on-cover .digital-magazine__toolbar { position: absolute; top: 0; right: 0; left: 0; z-index: 3; border-bottom-color: color-mix(in srgb, var(--magazine-technical) 24%, transparent); background: color-mix(in srgb, var(--magazine-background) 76%, transparent); backdrop-filter: blur(8px); }
+.digital-magazine__toolbar a { color: var(--magazine-text); font: 800 14px var(--ig-headline-font); letter-spacing: .12em; text-decoration: none; }
+.digital-magazine__toolbar i { color: var(--magazine-accent); font: 600 8px var(--ig-technical-font); }
+.digital-magazine__toolbar button { border: 0; color: var(--magazine-secondary); background: transparent; font: 400 8px var(--ig-technical-font); letter-spacing: .08em; cursor: pointer; }
+.digital-magazine__toolbar button b { margin-left: 5px; color: var(--magazine-accent); font-size: 15px; }
+.magazine-cover { width: 100%; min-height: 100vh; display: grid; grid-template-columns: var(--magazine-columns); align-items: stretch; margin: 0; background: var(--magazine-surface); }
+.magazine-cover__photograph { min-height: 100vh; position: relative; margin: 0; overflow: hidden; background: var(--magazine-surface); }
+.magazine-cover__photograph img { width: 100%; height: 100%; min-height: inherit; position: absolute; inset: 0; object-fit: cover; transition: transform 450ms ease; }
+.magazine-cover__photograph:hover img { transform: scale(1.015); }
+.magazine-cover__photograph figcaption { position: absolute; right: 16px; bottom: 13px; color: #fff; font: 400 8px var(--ig-technical-font); letter-spacing: .08em; text-shadow: 0 1px 5px #000; }
+.magazine-cover__empty { height: 100%; min-height: 100vh; display: grid; place-items: center; color: var(--magazine-technical); font: 400 10px var(--ig-technical-font); }
+.digital-magazine[data-image-side="right"] .magazine-cover__photograph { order: 2; }
+.magazine-cover__copy { min-width: 0; position: relative; display: flex; flex-direction: column; justify-content: center; padding: clamp(30px, 5vw, 75px); }
+.magazine-cover__brand { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid color-mix(in srgb, var(--magazine-technical) 32%, transparent); }
+.magazine-cover__brand > span { color: var(--magazine-text); font: 800 16px var(--magazine-display-font); letter-spacing: .14em; }
+.magazine-cover__brand i { color: var(--magazine-accent); font: 600 8px var(--ig-technical-font); }
+.magazine-cover__brand small, .magazine-cover__issue > span { color: var(--magazine-technical); font: 400 7px var(--ig-technical-font); letter-spacing: .08em; }
+.magazine-cover__issue { position: absolute; top: clamp(30px, 5vw, 75px); right: clamp(30px, 5vw, 75px); display: grid; justify-items: end; gap: 2px; }
+.magazine-cover__issue strong { color: var(--magazine-accent); font: 700 28px/.9 var(--magazine-display-font); }
+.magazine-cover__category { margin: 34px 0 9px; color: var(--magazine-accent); font: 500 8px var(--ig-technical-font); letter-spacing: .12em; }
+.magazine-cover__copy h1 { max-width: 650px; margin: 0; color: var(--magazine-text); font: 800 clamp(48px, 6vw, 84px)/.84 var(--magazine-display-font); letter-spacing: -.025em; text-transform: uppercase; }
+.magazine-cover__summary { max-width: 470px; margin: 18px 0 0; color: var(--magazine-secondary); font: 400 14px/1.7 var(--magazine-body-font); }
+.magazine-cover__byline { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 28px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--magazine-technical) 30%, transparent); color: var(--magazine-technical); font: 400 8px var(--ig-technical-font); letter-spacing: .06em; }
+.magazine-open-button { align-self: flex-start; display: inline-flex; gap: 18px; align-items: center; margin-top: 31px; border: 1px solid var(--magazine-accent); padding: 13px 15px; color: var(--magazine-text); background: transparent; font: 500 8px var(--ig-technical-font); letter-spacing: .1em; cursor: pointer; transition: color 160ms ease, background 160ms ease; }
+.magazine-open-button:hover { color: var(--magazine-background); background: var(--magazine-accent); }
+.magazine-open-button > span { color: var(--magazine-accent); font-size: 15px; }
+.magazine-contents { width: 100%; margin: 0; padding: 0 4%; }
+.magazine-contents details { position: relative; z-index: 5; }
+.magazine-contents summary { display: inline-flex; align-items: center; gap: 14px; padding: 10px 0; color: var(--magazine-text); font: 500 8px var(--ig-technical-font); letter-spacing: .1em; cursor: pointer; }
+.magazine-contents summary span { color: var(--magazine-technical); }
+.magazine-contents ol { position: absolute; top: 100%; left: 0; width: min(360px, 90vw); max-height: 55vh; margin: 0; overflow: auto; padding: 10px 15px; border: 1px solid color-mix(in srgb, var(--magazine-technical) 35%, transparent); background: var(--magazine-surface); list-style: none; box-shadow: 0 12px 30px rgba(0, 0, 0, .13); }
+.magazine-contents li + li { border-top: 1px solid color-mix(in srgb, var(--magazine-technical) 20%, transparent); }
+.magazine-contents li button { width: 100%; display: flex; gap: 12px; padding: 12px 0; border: 0; color: var(--magazine-text); background: transparent; text-align: left; font: 400 10px var(--ig-body-font); cursor: pointer; }
+.magazine-contents li button:hover { color: var(--magazine-accent); }
+.magazine-contents li button span { color: var(--magazine-accent); font: 400 9px var(--ig-technical-font); }
+.magazine-spread { width: 100%; min-height: calc(100vh - 190px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 0; background: var(--magazine-surface); animation: magazine-spread-in 240ms ease both; }
+.magazine-page { min-width: 0; min-height: calc(100vh - 190px); position: relative; display: flex; flex-direction: column; padding: 30px clamp(22px, 3.5vw, 54px) 25px; background: var(--magazine-surface); }
+.magazine-page + .magazine-page { border-left: 1px solid color-mix(in srgb, var(--magazine-technical) 24%, transparent); box-shadow: inset 12px 0 22px -22px rgba(0, 0, 0, .5); }
+.magazine-page__running-head, .magazine-page__number { display: flex; justify-content: space-between; gap: 12px; color: var(--magazine-technical); font: 400 7px var(--ig-technical-font); letter-spacing: .08em; }
+.magazine-page__running-head { padding-bottom: 12px; border-bottom: 1px solid color-mix(in srgb, var(--magazine-technical) 28%, transparent); }
+.magazine-page__content { flex: 1; padding: 25px 0 42px; }
+.magazine-page__content > p { margin: 0 0 16px; color: var(--magazine-secondary); font: 400 12px/1.85 var(--magazine-body-font); }
+.magazine-page__content > h2 { margin: 8px 0 17px; color: var(--magazine-text); font: 700 32px/.95 var(--magazine-display-font); }
+.magazine-page__content > blockquote { margin: 24px 0; padding: 14px 0 14px 18px; border-left: 3px solid var(--magazine-accent); color: var(--magazine-text); font: 700 28px/1.12 var(--magazine-display-font); }
+.magazine-page__number { margin-top: auto; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--magazine-technical) 28%, transparent); }
+.magazine-page__number b { color: var(--magazine-text); font-size: 9px; font-weight: 400; }
+.magazine-page--empty { justify-content: center; align-items: center; color: var(--magazine-technical); font: 400 8px var(--ig-technical-font); letter-spacing: .1em; }
+.magazine-navigation { width: 100%; display: flex; justify-content: space-between; align-items: center; margin: 0; padding: 12px 4%; }
+.magazine-navigation button { border: 1px solid color-mix(in srgb, var(--magazine-technical) 40%, transparent); padding: 11px 14px; color: var(--magazine-text); background: transparent; font: 400 8px var(--ig-technical-font); letter-spacing: .08em; cursor: pointer; }
+.magazine-navigation button:hover:not(:disabled) { border-color: var(--magazine-accent); color: var(--magazine-accent); }
+.magazine-navigation button:disabled { opacity: .35; cursor: default; }
+.magazine-navigation > span { color: var(--magazine-technical); font: 400 8px var(--ig-technical-font); letter-spacing: .1em; }
+.digital-magazine__footer { padding: 20px 5%; border-top: 1px solid color-mix(in srgb, var(--magazine-technical) 25%, transparent); color: var(--magazine-technical); font: 400 8px var(--ig-technical-font); letter-spacing: .1em; text-align: center; }
+.digital-magazine__footer i { color: var(--magazine-accent); font-style: normal; }
+.magazine-page .article-layout__image-text { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
+.magazine-page .article-layout__image-text[data-composition="image-right"] { direction: rtl; }
+.magazine-page .article-layout__image-text[data-composition="image-right"] > * { direction: ltr; }
+.magazine-page .article-layout__image-text figure, .magazine-page .article-layout__inline-image { min-width: 0; margin: 0 0 16px; }
+.magazine-page .article-layout__image-text img, .magazine-page .article-layout__inline-image img, .magazine-page .article-layout__gallery img { display: block; width: 100%; max-height: 390px; object-fit: cover; }
+.magazine-page .article-layout__image-text figcaption, .magazine-page .article-layout__inline-image figcaption, .magazine-page .article-layout__gallery figcaption { margin-top: 6px; color: var(--magazine-technical); font: 400 7px var(--ig-technical-font); line-height: 1.5; }
+.magazine-page .article-layout__two-column > div { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.magazine-page .article-layout__two-column p { color: var(--magazine-secondary); font: 400 11px/1.8 var(--magazine-body-font); }
+.magazine-page .article-layout__gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.magazine-page .article-layout__gallery figure { min-width: 0; margin: 0; }
+.magazine-page .article-layout__observation { margin: 20px 0; padding: 14px; border-left: 3px solid var(--magazine-accent); background: color-mix(in srgb, var(--magazine-accent) 7%, var(--magazine-surface)); }
+.magazine-page .article-layout__observation > span { color: var(--magazine-accent); font: 400 7px var(--ig-technical-font); letter-spacing: .08em; }
+.magazine-page .article-layout__observation > p { margin: 8px 0 0; color: var(--magazine-text); font: 500 12px/1.6 var(--magazine-body-font); }
+.magazine-page .article-layout__image-text h2 { margin: 5px 0 12px; color: var(--magazine-text); font: 700 29px/1 var(--magazine-display-font); }
+.magazine-page .article-layout__image-text p { margin: 0; color: var(--magazine-secondary); font: 400 11px/1.8 var(--magazine-body-font); }
+.magazine-page .article-layout__gallery[data-composition="full-bleed"],
+.magazine-page .article-layout__gallery[data-composition="cinematic"] { grid-template-columns: 1fr; }
+.magazine-page .article-layout__gallery[data-composition="full-bleed"] img,
+.magazine-page .article-layout__gallery[data-composition="cinematic"] img { max-height: 610px; }
+.magazine-page[data-composition="full-bleed"], .magazine-page[data-composition="cinematic"] { padding-right: 0; padding-left: 0; }
+.magazine-page[data-composition="full-bleed"] .magazine-page__running-head,
+.magazine-page[data-composition="full-bleed"] .magazine-page__number,
+.magazine-page[data-composition="cinematic"] .magazine-page__running-head,
+.magazine-page[data-composition="cinematic"] .magazine-page__number { margin-right: clamp(22px, 3.5vw, 54px); margin-left: clamp(22px, 3.5vw, 54px); }
+.magazine-page[data-composition="full-bleed"] .article-layout__inline-image img,
+.magazine-page[data-composition="cinematic"] .article-layout__inline-image img { max-height: 600px; }
+.digital-magazine button:focus-visible, .digital-magazine a:focus-visible, .digital-magazine summary:focus-visible { outline: 2px solid var(--magazine-accent); outline-offset: 3px; }
+.digital-magazine.is-preview { min-height: auto; }
+.digital-magazine.is-preview .magazine-cover { width: 100%; min-height: 520px; margin: 0; }
+.digital-magazine.is-preview .magazine-cover__photograph, .digital-magazine.is-preview .magazine-cover__empty { min-height: 520px; }
+.digital-magazine.is-preview .magazine-spread { min-height: 560px; }
+.digital-magazine.is-preview .magazine-page { min-height: 560px; }
+@keyframes magazine-spread-in { from { opacity: .7; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 900px) {
+  .magazine-cover { min-height: 100vh; }
+  .magazine-cover__photograph, .magazine-cover__empty { min-height: 100vh; }
+  .magazine-spread { min-height: calc(100vh - 170px); }
+  .magazine-page { min-height: calc(100vh - 170px); padding-right: 22px; padding-left: 22px; }
+  .magazine-page .article-layout__image-text { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .digital-magazine__toolbar { min-height: 50px; padding: 0 5%; font-size: 7px; }
+  .magazine-cover { width: 100%; min-height: 100vh; grid-template-columns: 1fr; grid-template-rows: minmax(32vh, 40vh) 1fr; }
+  .magazine-cover__photograph, .magazine-cover__empty { min-height: 32vh; }
+  .digital-magazine[data-image-side="right"] .magazine-cover__photograph { order: 0; }
+  .magazine-cover__copy { padding: 25px; }
+  .magazine-cover__issue { top: 25px; right: 25px; }
+  .magazine-cover__category { margin-top: 22px; }
+  .magazine-cover__copy h1 { max-width: 90%; font-size: clamp(42px, 13vw, 65px); }
+  .magazine-contents, .magazine-spread, .magazine-navigation { width: 100%; }
+  .magazine-spread { grid-template-columns: 1fr; min-height: 0; }
+  .magazine-page { min-height: calc(100vh - 150px); padding: 23px 20px; }
+  .magazine-page + .magazine-page { border-top: 1px solid color-mix(in srgb, var(--magazine-technical) 24%, transparent); border-left: 0; box-shadow: inset 0 10px 20px -20px rgba(0, 0, 0, .5); }
+  .magazine-page .article-layout__two-column > div { grid-template-columns: 1fr; gap: 3px; }
+  .magazine-page .article-layout__gallery { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .digital-magazine, .magazine-cover__photograph img, .magazine-open-button, .magazine-spread, .digital-magazine__progress > span { transition: none; animation: none; }
+}

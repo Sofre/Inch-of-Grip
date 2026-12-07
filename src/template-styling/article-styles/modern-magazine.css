@@ -1,0 +1,36 @@
+.article-layout[data-layout="modern-magazine"] {
+  width: min(1120px, 90%);
+  padding: clamp(26px, 5vw, 58px) 0 70px;
+}
+.article-layout[data-layout="modern-magazine"] .article-layout__header {
+  position: relative;
+  z-index: 1;
+  width: min(850px, 90%);
+  margin: 0 0 -7%;
+  padding: 0 0 8%;
+}
+.article-layout[data-layout="modern-magazine"] .article-layout__header h1 {
+  max-width: 850px;
+  margin: 17px 0 20px;
+  font: 800 clamp(56px, 9.5vw, 112px)/.8 var(--article-display-font);
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+}
+.article-layout[data-layout="modern-magazine"] .article-layout__hero {
+  width: 82%;
+  margin: 0 0 0 auto;
+}
+.article-layout[data-layout="modern-magazine"] .article-layout__hero img {
+  aspect-ratio: 1.65;
+}
+.article-layout[data-layout="modern-magazine"] .article-layout__body {
+  width: min(720px, 78%);
+  margin: 55px auto 0 12%;
+}
+.article-layout[data-layout="modern-magazine"] .article-layout__body blockquote {
+  margin: 38px 0;
+  padding: 9px 0 9px 25px;
+  border-left: 4px solid var(--article-accent);
+  color: var(--article-text);
+  font: 700 clamp(25px, 4vw, 39px)/1.1 var(--article-display-font);
+}

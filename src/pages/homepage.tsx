@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type F
 import { championships, getLatestChampionship, type ChampionshipSport } from "../data/championships";
 import { ModelBoundary } from "../components/ModelBoundary";
 import StaticModelFallback from "../components/StaticModelFallback";
+import { fetchArticles, formatArticleDate, type Article } from "../data/articles";
 import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/barlow-condensed/800.css";
 import "@fontsource/ibm-plex-mono/400.css";
@@ -14,7 +15,7 @@ import "../template-styling/editorial-motion.css";
 import "./homepage.css";
 
 const VehicleScene = lazy(() => import("../components/VehicleScene"));
-type NavigationSection = "home" | "f1" | "motogp" | "technical-analysis" | "about";
+type NavigationSection = "home" | "f1" | "motogp" | "about";
 
 function ModelStage({ sport, season }: { sport: ChampionshipSport; season: number }) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -90,7 +91,8 @@ function ModelStage({ sport, season }: { sport: ChampionshipSport; season: numbe
 
 export default function Homepage() {
   const [selectedSport, setSelectedSport] = useState<ChampionshipSport>("f1");
-  const [theme, setTheme] = useState<"night" | "light">("night");
+  const [recentArticles, setRecentArticles] = useState<Article[]>([]);
+  const [articlesError, setArticlesError] = useState("");
   const [activeNavigation, setActiveNavigation] = useState<NavigationSection>("home");
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -103,6 +105,24 @@ export default function Homepage() {
     "--champion-accent": championship.accent,
     "--champion-accent-soft": championship.accentSoft,
   } as CSSProperties & Record<"--champion-accent" | "--champion-accent-soft", string>;
+
+  useEffect(() => {
+    let active = true;
+    setArticlesError("");
+    setRecentArticles([]);
+    fetchArticles("published", selectedSport)
+      .then((articles) => {
+        if (active) setRecentArticles(articles.slice(0, 3));
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          setArticlesError(error instanceof Error ? error.message : "Recent articles could not be loaded.");
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [selectedSport]);
 
   useEffect(() => {
     const updateScrollState = () => setIsScrolled(window.scrollY > 24);
@@ -174,7 +194,7 @@ export default function Homepage() {
   }
 
   return (
-    <main id="top" ref={pageRef} className="home-page editorial-theme" data-theme={theme} style={themeStyle}>
+    <main id="top" ref={pageRef} className="home-page editorial-theme" data-theme="light" style={themeStyle}>
       <section className="homepage-hero" id="machines" aria-label="Motorsport vehicle showcase">
         <ModelStage sport={championship.sport} season={championship.season} />
         <header className={`site-header${isScrolled ? " is-compact" : ""}${isMenuOpen ? " menu-open" : ""}`}>
@@ -209,17 +229,16 @@ export default function Homepage() {
               onClick={() => navigateTo("motogp")}
             ><span className="nav-index">02</span>MOTOGP</a>
             <a
-              href="#technical-analysis"
-              className={activeNavigation === "technical-analysis" ? "nav-link is-active" : "nav-link"}
-              aria-current={activeNavigation === "technical-analysis" ? "location" : undefined}
-              onClick={() => navigateTo("technical-analysis")}
-            ><span className="nav-index">03</span>TECHNICAL ANALYSIS</a>
-            <a
               href="#about"
               className={activeNavigation === "about" ? "nav-link is-active" : "nav-link"}
               aria-current={activeNavigation === "about" ? "location" : undefined}
               onClick={() => navigateTo("about")}
-            ><span className="nav-index">04</span>ABOUT</a>
+            ><span className="nav-index">03</span>ABOUT</a>
+            <a
+              href="/admin"
+              className="nav-link nav-link--writer"
+              onClick={() => setIsMenuOpen(false)}
+            ><span className="nav-index">04</span>ADMIN PANEL</a>
           </nav>
           <div className="header-actions">
             {isSearchOpen && (
@@ -258,16 +277,6 @@ export default function Homepage() {
               </svg>
             </button>
             <button
-              className="theme-toggle"
-              type="button"
-              aria-label={`Switch to ${theme === "night" ? "light" : "night"} mode`}
-              aria-pressed={theme === "light"}
-              onClick={() => setTheme(theme === "night" ? "light" : "night")}
-            >
-              <span className="theme-toggle-icon" aria-hidden="true">{theme === "night" ? "☼" : "☾"}</span>
-              <span>{theme === "night" ? "LIGHT" : "NIGHT"}</span>
-            </button>
-            <button
               className="mobile-menu-toggle"
               type="button"
               aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
@@ -283,11 +292,38 @@ export default function Homepage() {
         <p className="search-message" role="status" aria-live="polite">{searchMessage}</p>
       </section>
 
+      <section className="recent-articles-section editorial-reveal" id="latest-articles" aria-labelledby="latest-articles-heading">
+        <div className="section-index"><span>01</span><i /> FRESH FROM THE JOURNAL</div>
+        <div className="recent-articles-heading">
+          <h2 id="latest-articles-heading">LATEST<br /><em>STORIES.</em></h2>
+          <a href={`/articles?type=${selectedSport}`}>ALL {selectedSport === "f1" ? "FORMULA 1" : "MOTOGP"} ARTICLES <span>↗</span></a>
+        </div>
+        {articlesError ? (
+          <p className="recent-articles-message" role="status">{articlesError}</p>
+        ) : recentArticles.length ? (
+          <div className="recent-articles-grid">
+            {recentArticles.map((article, index) => (
+              <a className="recent-article-card" href={`/articles/${encodeURIComponent(article.slug)}`} key={article.slug}>
+                <img src={article.coverImage} alt="" loading="lazy" />
+                <div className="recent-article-copy">
+                  <span>{article.category} <i /> {formatArticleDate(article.publishedAt ?? article.createdAt)}</span>
+                  <h3>{article.title}</h3>
+                  <p>{article.content.find((block) => block.text)?.text ?? "Read the latest from Inch of Grip."}</p>
+                  <b>0{index + 1} <i>READ STORY ↗</i></b>
+                </div>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p className="recent-articles-message">No articles published yet. Check back soon.</p>
+        )}
+      </section>
+
       <section className="about-section editorial-reveal" id="about">
         <div className="section-index"><span>02</span><i /> THE JOURNAL</div>
         <div className="about-grid">
           <h2>MORE THAN<br />A MATTER OF<br /><em>OPINION.</em></h2>
-          <div className="about-copy" id="technical-analysis">
+          <div className="about-copy">
             <p className="about-lead">INCH OF GRIP is an independent motorsport journal built on opinions, with every take checked against the facts behind it.</p>
             <p>We look at the whole picture: every input from the driver to the nut on the wheel, previous track records, engineering, politics and the mindset of the organizations around them.</p>
             <p>Each of those details matters. We bring them together to get as close as possible to the most realistic, well-grounded view of the sport.</p>

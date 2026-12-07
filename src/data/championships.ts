@@ -68,8 +68,8 @@ export const championships: Championship[] = [
     headline: "BUILT TO CONQUER THE LIMIT.",
     description:
       "Born from the intensity of the grid. Aprilia Racing turns fearless thinking into a machine engineered to attack every corner and own every straight.",
-    accent: "#ee4d48",
-    accentSoft: "#f3b4ad",
+    accent: "#8b5bd6",
+    accentSoft: "#cdb8ee",
     model: {
       path: "/models/motogp/motogp.glb",
       scale: 1,

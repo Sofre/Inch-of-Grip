@@ -1,0 +1,105 @@
+.article-layout {
+  --ig-accent: var(--article-accent);
+  --ig-background: var(--article-background);
+  --ig-surface: var(--article-surface);
+  --ig-card: var(--article-surface);
+  --ig-text: var(--article-text);
+  --ig-text-secondary: var(--article-secondary);
+  --ig-text-body: var(--article-secondary);
+  --ig-technical: var(--article-technical);
+  min-height: 100%;
+  margin: 0 auto;
+  color: var(--article-text);
+  background: var(--article-background);
+  font-family: var(--ig-body-font);
+  transition: color 180ms ease, background-color 180ms ease;
+}
+.article-layout[data-mode="dark"] { color-scheme: dark; }
+.article-layout[data-typography="condensed"] { --article-body-font: "Inter", sans-serif; --article-display-font: "Barlow Condensed", Impact, sans-serif; }
+.article-layout[data-typography="serif"] { --article-body-font: Georgia, "Times New Roman", serif; --article-display-font: Georgia, "Times New Roman", serif; }
+.article-layout[data-typography="sans"] { --article-body-font: "Inter", sans-serif; --article-display-font: "Manrope", sans-serif; }
+.article-layout[data-typography="mono"] { --article-body-font: "IBM Plex Mono", monospace; --article-display-font: "IBM Plex Mono", monospace; }
+.article-layout__back { display: inline-block; margin-bottom: 22px; color: var(--article-secondary); font: 400 8px var(--ig-technical-font); letter-spacing: .1em; text-decoration: none; }
+.article-layout__header { color: var(--article-text); }
+.article-layout__eyebrow, .article-layout__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  color: var(--article-technical);
+  font: 400 8px var(--ig-technical-font);
+  letter-spacing: .1em;
+}
+.article-layout__eyebrow > span { color: var(--article-accent); font-weight: 600; }
+.article-layout__eyebrow > i { width: 3px; height: 3px; border-radius: 50%; background: var(--article-accent); }
+.article-layout__meta { justify-content: space-between; padding-top: 13px; border-top: 1px solid color-mix(in srgb, var(--article-technical) 35%, transparent); }
+.article-layout h1, .article-layout h2 {
+  color: var(--article-text);
+  font-family: var(--article-display-font);
+}
+.article-layout__hero, .article-layout__inline-image { margin: 0; }
+.article-layout__hero img, .article-layout__inline-image img, .article-layout__image-placeholder {
+  display: block;
+  width: 100%;
+  max-height: 500px;
+  aspect-ratio: 1.8;
+  object-fit: cover;
+  background: var(--article-surface);
+}
+.article-layout__hero figcaption, .article-layout__inline-image figcaption {
+  margin-top: 8px;
+  color: var(--article-technical);
+  font: 400 8px var(--ig-technical-font);
+  letter-spacing: .08em;
+}
+.article-layout__image-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--article-technical);
+  font: 400 9px var(--ig-technical-font);
+  letter-spacing: .1em;
+}
+.article-layout__body {
+  color: var(--article-secondary);
+  font-family: var(--article-body-font);
+}
+.article-layout__body > p {
+  margin: 0 0 22px;
+  color: var(--article-secondary);
+  font: 400 14px/1.9 var(--article-body-font);
+  white-space: pre-wrap;
+}
+.article-layout__body h2 {
+  margin: 32px 0 13px;
+  font: 700 28px/1.15 var(--article-display-font);
+}
+.article-layout__body blockquote {
+  color: var(--article-text);
+  font: italic 600 21px/1.5 var(--article-body-font);
+}
+.article-layout__inline-image { margin: 30px 0; }
+.article-layout__table-wrap { max-width: 100%; margin: 26px 0; overflow-x: auto; border: 1px solid color-mix(in srgb, var(--article-technical) 35%, transparent); }
+.article-layout__telemetry { margin: 28px 0; padding: 14px; border: 1px solid color-mix(in srgb, var(--article-technical) 35%, transparent); background: var(--article-surface); }
+.article-layout__telemetry svg { display: block; width: 100%; overflow: visible; }
+.telemetry-grid-line { fill: none; stroke: color-mix(in srgb, var(--article-technical) 32%, transparent); stroke-width: 1; }
+.telemetry-line { fill: none; stroke: var(--article-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.telemetry-point { fill: var(--article-background); stroke: var(--article-accent); stroke-width: 2; }
+.article-layout__telemetry figcaption { margin-top: 7px; color: var(--article-technical); font: 400 8px var(--ig-technical-font); }
+.article-layout table { width: 100%; border-collapse: collapse; color: var(--article-text); font: 400 11px/1.5 var(--article-body-font); }
+.article-layout th, .article-layout td { padding: 10px 12px; border-bottom: 1px solid color-mix(in srgb, var(--article-technical) 25%, transparent); text-align: left; }
+.article-layout th { color: var(--article-accent); background: var(--article-surface); font: 500 9px var(--ig-technical-font); letter-spacing: .06em; text-transform: uppercase; }
+.article-layout__timeline { margin: 22px 0; padding: 0 0 0 18px; list-style: none; }
+.article-layout__timeline li { position: relative; display: grid; grid-template-columns: minmax(65px, .3fr) 1fr; gap: 14px; padding: 0 0 20px 17px; border-left: 1px solid var(--article-technical); }
+.article-layout__timeline li::before { position: absolute; top: 3px; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--article-accent); content: ""; }
+.article-layout__timeline time { color: var(--article-accent); font: 400 9px var(--ig-technical-font); }
+.article-layout__timeline li > span { color: var(--article-secondary); font-size: 12px; }
+.article-layout__blueprint-data, .article-layout__race-strip { font: 400 9px var(--ig-technical-font); }
+.article-layout__footer { margin-top: 55px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--article-technical) 35%, transparent); color: var(--article-technical); font: 400 8px var(--ig-technical-font); letter-spacing: .1em; }
+.article-layout__placeholder { opacity: .7; }
+@media (max-width: 600px) {
+  .article-layout__body > p { font-size: 13px; }
+  .article-layout__timeline li { grid-template-columns: 1fr; gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .article-layout { transition: none; }
+}
